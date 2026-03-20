@@ -39,7 +39,18 @@ get_backend() ->
 
 -spec backend_mod() -> module().
 backend_mod() ->
-    persistent_term:get(?PERSISTENT_KEY, fxml_stream).
+    case persistent_term:get(?PERSISTENT_KEY, undefined) of
+        undefined ->
+            %% First call — check application env, then cache in persistent_term
+            Mod = case application:get_env(ejabberd, xml_parser) of
+                      {ok, rust} -> fxml_stream_rust;
+                      _          -> fxml_stream
+                  end,
+            persistent_term:put(?PERSISTENT_KEY, Mod),
+            Mod;
+        Mod ->
+            Mod
+    end.
 
 %%====================================================================
 %% Dispatch functions
