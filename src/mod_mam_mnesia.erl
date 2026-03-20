@@ -452,7 +452,7 @@ deserialize(LServer, Batch) ->
 			   bare_peer = {PUser, PServer, <<>>},
 			   type = Type,
 			   nick = Nick,
-			   packet = fxml_stream:parse_element(Xml),
+			   packet = ejabberd_xml_stream:parse_element(Xml),
 			   origin_id = OriginId
 		       });
 	       (#serialize_mam_prefs_v1{

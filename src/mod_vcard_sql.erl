@@ -127,7 +127,7 @@ get_vcard(LUser, LServer) ->
 	   ?SQL("select @(vcard)s from vcard"
                 " where username=%(LUser)s and %(LServer)H")) of
 	{selected, [{SVCARD}]} ->
-	    case fxml_stream:parse_element(SVCARD) of
+	    case ejabberd_xml_stream:parse_element(SVCARD) of
 		{error, _Reason} -> error;
 		VCARD -> {ok, [VCARD]}
 	    end;

@@ -132,7 +132,7 @@ remove_user(LUser, LServer) ->
     mnesia:transaction(F).
 
 import(LServer, <<"vcard">>, [LUser, XML, _TimeStamp]) ->
-    #xmlel{} = El = fxml_stream:parse_element(XML),
+    #xmlel{} = El = ejabberd_xml_stream:parse_element(XML),
     VCard = #vcard{us = {LUser, LServer}, vcard = El},
     mnesia:dirty_write(VCard);
 import(LServer, <<"vcard_search">>,

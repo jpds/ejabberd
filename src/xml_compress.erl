@@ -478,7 +478,7 @@ encode(PNs, Ns, Name, Attrs, Children, J1, J2, J1L, J2L, Pfx) ->
   encode_el(PNs, Ns, Name, Attrs, Children, J1, J2, J1L, J2L, Pfx).
 
 decode(<<$<, _/binary>> = Data, _J1, _J2) ->
-  fxml_stream:parse_element(Data);
+  ejabberd_xml_stream:parse_element(Data);
 decode(<<1:8, Rest/binary>>, J1, J2) ->
   try decode(Rest, <<"jabber:client">>, J1, J2, false) of
     {El, _} -> El

@@ -46,7 +46,7 @@ import_file(File) ->
       true ->
 	  case file:read_file(File) of
 	    {ok, Text} ->
-		case fxml_stream:parse_element(Text) of
+		case ejabberd_xml_stream:parse_element(Text) of
 		  El when is_record(El, xmlel) ->
 		      case catch process_xdb(User, Server, El) of
 			{'EXIT', Reason} ->

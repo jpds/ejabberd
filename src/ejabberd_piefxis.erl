@@ -76,7 +76,7 @@ import_file(FileName, State) ->
     case file:open(FileName, [read, binary]) of
 	{ok, Fd} ->
             Dir = filename:dirname(FileName),
-            XMLStreamState = fxml_stream:new(self(), infinity),
+            XMLStreamState = ejabberd_xml_stream:new(self(), infinity),
             Res = process(State#state{xml_stream_state = XMLStreamState,
                                       fd = Fd,
                                       dir = Dir}),
@@ -334,17 +334,17 @@ get_private(User, Server) ->
 process(#state{xml_stream_state = XMLStreamState, fd = Fd} = State) ->
     case file:read(Fd, ?CHUNK_SIZE) of
         {ok, Data} ->
-            NewXMLStreamState = fxml_stream:parse(XMLStreamState, Data),
+            NewXMLStreamState = ejabberd_xml_stream:parse(XMLStreamState, Data),
             case process_els(State#state{xml_stream_state =
                                              NewXMLStreamState}) of
                 {ok, NewState} ->
                     process(NewState);
                 Err ->
-                    fxml_stream:close(NewXMLStreamState),
+                    ejabberd_xml_stream:close(NewXMLStreamState),
                     Err
             end;
         eof ->
-            fxml_stream:close(XMLStreamState),
+            ejabberd_xml_stream:close(XMLStreamState),
             ok
     end.
 

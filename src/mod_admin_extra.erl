@@ -1546,7 +1546,7 @@ get_room_vcard(Name, Service) ->
                 false ->
                     throw(error_no_vcard_found);
                 {_, VCardRaw} ->
-                    [fxml_stream:parse_element(VCardRaw)]
+                    [ejabberd_xml_stream:parse_element(VCardRaw)]
             end
     end.
 
@@ -1863,7 +1863,7 @@ private_get3(Username, Host, Element, Ns) ->
 			       [{Ns, ElementXml}]).
 
 private_set(Username, Host, ElementString) ->
-    case fxml_stream:parse_element(ElementString) of
+    case ejabberd_xml_stream:parse_element(ElementString) of
 	{error, Error} ->
 	    io:format("Error found parsing the element:~n  ~p~nError: ~p~n",
 		      [ElementString, Error]),
@@ -2085,7 +2085,7 @@ send_message(Type, From, To, Subject, Body) ->
 
 send_stanza(FromString, ToString, Stanza) ->
     try
-	#xmlel{} = El = fxml_stream:parse_element(Stanza),
+	#xmlel{} = El = ejabberd_xml_stream:parse_element(Stanza),
 	From = jid:decode(FromString),
 	To = jid:decode(ToString),
 	CodecOpts = ejabberd_config:codec_options(),
@@ -2112,7 +2112,7 @@ send_stanza(FromString, ToString, Stanza) ->
 -spec send_stanza_c2s(binary(), binary(), binary(), binary()) -> ok | {error, any()}.
 send_stanza_c2s(Username, Host, Resource, Stanza) ->
     try
-	#xmlel{} = El = fxml_stream:parse_element(Stanza),
+	#xmlel{} = El = ejabberd_xml_stream:parse_element(Stanza),
 	CodecOpts = ejabberd_config:codec_options(),
 	Pkt = xmpp:decode(El, ?NS_CLIENT, CodecOpts),
 	case ejabberd_sm:get_session_pid(Username, Host, Resource) of
@@ -2131,7 +2131,7 @@ send_stanza_c2s(Username, Host, Resource, Stanza) ->
 
 privacy_set(Username, Host, QueryS) ->
     Jid = jid:make(Username, Host),
-    QueryEl = fxml_stream:parse_element(QueryS),
+    QueryEl = ejabberd_xml_stream:parse_element(QueryS),
     SubEl = xmpp:decode(QueryEl),
     IQ = #iq{type = set, id = <<"push">>, sub_els = [SubEl],
 	     from = Jid, to = Jid},

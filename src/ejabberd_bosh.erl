@@ -888,7 +888,7 @@ decode_body(Data, Size, Type) ->
     end.
 
 decode(Data, xml) ->
-    fxml_stream:parse_element(Data);
+    ejabberd_xml_stream:parse_element(Data);
 decode(Data, json) ->
     Data.
 

@@ -68,7 +68,7 @@ accept(Pid) ->
 process(_, #request{method = 'POST', data = Data, ip = {IP, _}}) ->
     GetAuth = true,
     State = #state{get_auth = GetAuth, ip = IP},
-    case fxml_stream:parse_element(Data) of
+    case ejabberd_xml_stream:parse_element(Data) of
 	{error, _} ->
 	    {400, [],
 	     #xmlel{name = <<"h1">>, attrs = [],

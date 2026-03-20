@@ -1054,7 +1054,7 @@ raw_to_item(Nidx, [ItemId, SJID, Creation, Modification, XML]) ->
     raw_to_item(Nidx, {ItemId, SJID, Creation, Modification, XML});
 raw_to_item(Nidx, {ItemId, SJID, Creation, Modification, XML}) ->
     JID = decode_jid(SJID),
-    Payload = case fxml_stream:parse_element(XML) of
+    Payload = case ejabberd_xml_stream:parse_element(XML) of
 	{error, _Reason} -> [];
 	El -> [El]
     end,

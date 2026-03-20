@@ -186,7 +186,7 @@ import(_, _, _) ->
 %%% Internal functions
 %%%===================================================================
 parse_element(LUser, LServer, XML) ->
-    case fxml_stream:parse_element(XML) of
+    case ejabberd_xml_stream:parse_element(XML) of
 	El when is_record(El, xmlel) ->
 	    {ok, El};
 	_ ->

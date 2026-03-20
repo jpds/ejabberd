@@ -295,7 +295,7 @@ get_human_html_xmlel() ->
 
 
 parse(State, Data) ->
-    El = fxml_stream:parse_element(Data),
+    El = ejabberd_xml_stream:parse_element(Data),
     case El of
         #xmlel{name = <<"open">>, attrs = Attrs} ->
             Attrs2 = [{<<"xmlns:stream">>, ?NS_STREAM}, {<<"xmlns">>, <<"jabber:client">>} |

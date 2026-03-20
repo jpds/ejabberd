@@ -253,7 +253,7 @@ enforce_max_sessions(LUser, LServer, MaxSessions) ->
 decode_xdata(<<>>, _LUser, _LServer) ->
     undefined;
 decode_xdata(XML, LUser, LServer) ->
-    case fxml_stream:parse_element(XML) of
+    case ejabberd_xml_stream:parse_element(XML) of
 	#xmlel{} = El ->
 	    try xmpp:decode(El)
 	    catch _:{xmpp_codec, Why} ->

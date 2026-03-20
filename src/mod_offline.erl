@@ -1121,7 +1121,7 @@ import_start(LServer, DBType) ->
 
 import(LServer, {sql, _}, DBType, <<"spool">>,
        [LUser, XML, _Seq, _TimeStamp]) ->
-    El = fxml_stream:parse_element(XML),
+    El = ejabberd_xml_stream:parse_element(XML),
     #message{from = From, to = To} = Msg = xmpp:decode(El, ?NS_CLIENT, [ignore_els]),
     TS = case xmpp:get_subtag(Msg, #delay{stamp = {0,0,0}}) of
 	     #delay{stamp = {MegaSecs, Secs, _}} ->

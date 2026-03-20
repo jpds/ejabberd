@@ -4303,7 +4303,7 @@ set_vcard_xupdate(#state{config =
 			     #config{vcard = VCardRaw,
 				     vcard_xupdate = undefined} = Config} = State)
   when VCardRaw /= <<"">> ->
-    case fxml_stream:parse_element(VCardRaw) of
+    case ejabberd_xml_stream:parse_element(VCardRaw) of
 	{error, _} ->
 	    State;
 	El ->
@@ -4747,7 +4747,7 @@ process_iq_captcha(_From, #iq{type = set, lang = Lang, sub_els = [SubEl]},
 			      {error, stanza_error()}.
 process_iq_vcard(_From, #iq{type = get}, StateData) ->
     #state{config = #config{vcard = VCardRaw}} = StateData,
-    case fxml_stream:parse_element(VCardRaw) of
+    case ejabberd_xml_stream:parse_element(VCardRaw) of
 	#xmlel{} = VCard ->
 	    {result, VCard};
 	{error, _} ->

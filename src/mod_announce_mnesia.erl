@@ -116,7 +116,7 @@ transform(#motd_users{us = {U, S}} = R) ->
     R#motd_users{us = NewUS}.
 
 import(LServer, <<"motd">>, [<<>>, XML, _TimeStamp]) ->
-    El = fxml_stream:parse_element(XML),
+    El = ejabberd_xml_stream:parse_element(XML),
     mnesia:dirty_write(#motd{server = LServer, packet = El});
 import(LServer, <<"motd">>, [LUser, <<>>, _TimeStamp]) ->
     mnesia:dirty_write(#motd_users{us = {LUser, LServer}}).

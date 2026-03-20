@@ -284,7 +284,7 @@ import(_) ->
 %%% Internal functions
 %%%===================================================================
 xml_to_offline_msg(XML) ->
-    case fxml_stream:parse_element(XML) of
+    case ejabberd_xml_stream:parse_element(XML) of
 	#xmlel{} = El ->
 	    el_to_offline_msg(El);
 	Err ->

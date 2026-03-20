@@ -127,7 +127,7 @@ count_users_with_data(LServer, NS) ->
 
 import(LServer, <<"private_storage">>,
        [LUser, XMLNS, XML, _TimeStamp]) ->
-    El = #xmlel{} = fxml_stream:parse_element(XML),
+    El = #xmlel{} = ejabberd_xml_stream:parse_element(XML),
     PS = #private_storage{usns = {LUser, LServer, XMLNS}, xml = El},
     mnesia:dirty_write(PS).
 

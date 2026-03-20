@@ -874,7 +874,7 @@ deserialize(LServer, Batch) ->
 		     "never=%(SNever)s"]));
 	       (#serialize_mam_v1{username = Username, timestamp = TS, peer = Peer, packet = XML, nick = Nick, type = Type, origin_id = OriginID}) ->
 		   BarePeer = jid:encode(jid:remove_resource(jid:decode(Peer))),
-		   Pkt = fxml_stream:parse_element(XML),
+		   Pkt = ejabberd_xml_stream:parse_element(XML),
 		   Body = fxml:get_subtag_cdata(Pkt, <<"body">>),
 		   SType = atom_to_binary(Type),
 		   ejabberd_sql:sql_query_t(
